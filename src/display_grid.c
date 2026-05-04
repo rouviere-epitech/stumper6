@@ -7,19 +7,6 @@
 
 #include "my.h"
 
-/*static int display_body_loop(char *grid, size_t nb_size, size_t indice)
-{
-    for (size_t i = 0; i != nb_size; ++i) {
-        if (my_putchar(grid[indice]) == WRITE_ERROR)
-            return ERROR;
-        if (my_putchar(' ') == WRITE_ERROR)
-            return ERROR;
-        ++indice;
-    }
-    return SUCCESS;
-}
-*/
-
 static int display_body(char **grid, size_t nb_size)
 {
     for (size_t indice = 0; indice != nb_size; ++indice) {
