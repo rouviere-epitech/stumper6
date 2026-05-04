@@ -7,7 +7,7 @@
 
 #include "my.h"
 
-static int display_body_loop(char *grid, size_t nb_size, size_t indice)
+/*static int display_body_loop(char *grid, size_t nb_size, size_t indice)
 {
     for (size_t i = 0; i != nb_size; ++i) {
         if (my_putchar(grid[indice]) == WRITE_ERROR)
@@ -18,15 +18,16 @@ static int display_body_loop(char *grid, size_t nb_size, size_t indice)
     }
     return SUCCESS;
 }
+*/
 
-static int display_body(char *grid, size_t nb_size)
+static int display_body(char **grid, size_t nb_size)
 {
     size_t indice = 0;
 
     while (indice != (nb_size * nb_size)) {
         if (my_putstr("| ") == WRITE_ERROR)
             return ERROR;
-        if (display_body_loop(grid, nb_size, indice) == ERROR)
+        if (my_putstr(grid[indice]) == ERROR)
             return ERROR;
         if (my_putstr("|\n") == WRITE_ERROR)
             return ERROR;
@@ -54,7 +55,7 @@ static int display_head_and_tail(size_t nb_size)
     return SUCCESS;
 }
 
-int display_grid(char *grid, size_t nb_size)
+int display_grid(char **grid, size_t nb_size)
 {
     if (display_head_and_tail(nb_size) == ERROR)
         return ERROR;

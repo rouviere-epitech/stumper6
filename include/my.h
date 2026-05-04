@@ -40,5 +40,5 @@ int my_putchar(char c);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
 int check_data(global_t *params);
-int display_grid(char *grid, size_t nb_size);
+int display_grid(char **grid, size_t nb_size);
 #endif /* MY */
