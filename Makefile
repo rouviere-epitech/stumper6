@@ -8,7 +8,7 @@
 NAME = tictactoe
 
 CC	=	epiclang
-CFLAGS = -W -Wall -Wextra -Iinclude
+CFLAGS = -W -Wall -Wextra -Iinclude -Werror
 
 SRC 	= 	src/main.c \
 		src/parse_data.c \
