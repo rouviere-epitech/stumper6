@@ -11,6 +11,7 @@
     #include <stdlib.h>
     #include <string.h>
     #include <unistd.h>
+    #include <stdbool.h>
     #define ERROR 84
     #define SUCCESS 0
     #define STDOUT 1
@@ -29,4 +30,5 @@ int my_putchar(char c);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
 int check_data(char p1, char p2, int grid_size);
+bool display_grid(char *grid, int nb_size);
 #endif /* MY */

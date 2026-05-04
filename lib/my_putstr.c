@@ -5,7 +5,6 @@
 ** Prints a string to the standard output.
 */
 
-#include <unistd.h>
 #include "my.h"
 
 int my_putstr(char const *str)
