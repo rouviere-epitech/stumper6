@@ -20,7 +20,7 @@ int parse_data(char *argv[], global_t *params)
             i++;
             continue;
         }
-        if (strcmp(argv[i], P2_FLAG) == SUCCESS && argv[i +1]) {
+        if (strcmp(argv[i], P2_FLAG) == SUCCESS && argv[i + 1]) {
             params->p2 = argv[i + 1][0];
             i++;
             continue;
