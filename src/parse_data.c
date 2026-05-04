@@ -36,6 +36,7 @@ int parse_data(char *argv[])
         }
         return ERROR;
     }
-    printf("%c %c %d", p1, p2, grid_size);
+    if (check_data(p1, p2, grid_size) != SUCCESS)
+        return ERROR;
     return SUCCESS;
 }

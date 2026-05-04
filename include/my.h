@@ -28,4 +28,5 @@ int parse_data(char *argv[]);
 int my_putchar(char c);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
+int check_data(char p1, char p2, int grid_size);
 #endif /* MY */
