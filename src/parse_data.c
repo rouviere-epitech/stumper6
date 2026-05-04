@@ -18,15 +18,15 @@ int parse_data(char *argv[])
     int grid_size = 3;
 
     for (int i = 1; argv[i]; i++) {
-        if (strcmp(argv[i], P1_FLAG) == SUCCESS) {
+        if (strcmp(argv[i], P1_FLAG) == SUCCESS && argv[i + 1]) {
             p1 = argv[i + 1][0];
             continue;
         }
-        if (strcmp(argv[i], P2_FLAG) == SUCCESS) {
+        if (strcmp(argv[i], P2_FLAG) == SUCCESS && argv[i +1]) {
             p2 = argv[i + 1][0];
             continue;
         }
-        if (strcmp(argv[i], GRID_SIZE_FLAG) == SUCCESS) {
+        if (strcmp(argv[i], GRID_SIZE_FLAG) == SUCCESS && argv[i + 1]) {
             grid_size = atoi(argv[i + 1]);
             continue;
         }
