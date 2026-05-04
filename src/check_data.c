@@ -36,10 +36,10 @@ int check_data(global_t *params)
             return ERROR;
         if (getline(&entry, &entry_nb, stdin) == -1)
             return ERROR;
-        if (!entry || strlen(entry) != 3)
+        if (!entry || strlen(entry) != 4)
           return ERROR;
         x = entry[0] - 48;
-        y = entry[1] - 48;
+        y = entry[2] - 48;
         ++player;
     }
     return SUCCESS;
