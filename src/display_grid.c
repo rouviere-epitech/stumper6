@@ -22,10 +22,8 @@
 
 static int display_body(char **grid, size_t nb_size)
 {
-    size_t indice = 0;
-
-    while (indice != (nb_size * nb_size)) {
-        if (my_putstr("| ") == WRITE_ERROR)
+    for (size_t indice = 0; indice != nb_size; ++indice) {
+        if (my_putchar('|') == WRITE_ERROR)
             return ERROR;
         if (my_putstr(grid[indice]) == ERROR)
             return ERROR;
@@ -49,7 +47,7 @@ static int display_plus_and_minus(size_t nb_size, size_t i)
 
 static int display_head_and_tail(size_t nb_size)
 {
-    for (size_t i = 0; i != '\0'; ++i)
+    for (size_t i = 0; i != nb_size * 2 - 1; ++i)
         if (display_plus_and_minus(nb_size, i) == ERROR)
             return ERROR;
     return SUCCESS;
