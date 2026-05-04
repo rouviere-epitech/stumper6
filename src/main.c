@@ -12,7 +12,7 @@ int main(int argc, char *argv[])
 
     if (argc > MAX_ARGS)
         return ERROR;
-    params = malloc(sizeof(global_t));
+    params = init_global();
     if (!params)
         return ERROR;
     if (parse_data(argv, params) != SUCCESS) {

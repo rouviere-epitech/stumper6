@@ -7,9 +7,9 @@
 #include "my.h"
 #include <stdlib.h>
 
-int check_data(char p1, char p2, int grid_size)
+int check_data(global_t *params)
 {
-    if (grid_size < 1)
+    if (params->grid_size < 1)
         return ERROR;
     return SUCCESS;
 }
