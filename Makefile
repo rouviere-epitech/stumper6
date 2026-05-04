@@ -18,7 +18,9 @@ SRC 	= 	src/main.c \
 		src/check_data.c \
 		src/display_grid.c \
 		src/init_global.c \
-		src/grid_init.c
+		src/grid_init.c \
+		src/grid_destroy.c \
+		src/check_win.c
 
 OBJ = 	$(SRC:.c=.o)
 
