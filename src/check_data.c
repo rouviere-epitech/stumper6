@@ -34,7 +34,7 @@ int loop_entry(char **grid, global_t *params)
             return ERROR;
         if (getline(&entry, &entry_nb, stdin) == -1)
             return ERROR;
-        if (!entry || strlen(entry) != 4)
+        if (!entry && strlen(entry) != 4)
           return ERROR;
         x = entry[0] - 48;
         y = entry[2] - 48;    
@@ -42,6 +42,8 @@ int loop_entry(char **grid, global_t *params)
             grid[y][x] = params->p1;
         else
             grid[y][x] = params->p2;
+        if (check_win(grid) == true)
+            params->game_state = false;
     }
     return SUCCESS;
 }
