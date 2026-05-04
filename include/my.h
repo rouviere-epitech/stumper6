@@ -22,6 +22,7 @@
     #define GRID_SIZE_FLAG "-s"
     #define P1_DEFAULT 'X'
     #define P2_DEFAULT 'O'
+    #define MAX_ARGS 4
 
 int parse_data(char *argv[]);
 int my_putchar(char c);

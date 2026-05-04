@@ -26,8 +26,11 @@ int parse_data(char *argv[])
             p2 = argv[i + 1][0];
             continue;
         }
-        if (strcmp(argv[i], GRID_SIZE_FLAG) == SUCCESS)
-            grid_zise = atoi(argv[i + 1]);
+        if (strcmp(argv[i], GRID_SIZE_FLAG) == SUCCESS) {
+            grid_size = atoi(argv[i + 1]);
+            continue;
+        }
+        return ERROR;
     }
     return SUCCESS;
 }
