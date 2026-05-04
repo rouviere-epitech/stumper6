@@ -24,11 +24,21 @@
     #define P1_DEFAULT 'X'
     #define P2_DEFAULT 'O'
     #define MAX_ARGS 7
+    #define GRID_SIZE_DEFAULT 3
 
-int parse_data(char *argv[]);
+typedef struct global_s {
+    char p1;
+    char p2;
+    int grid_size;
+    bool game_state;
+} global_t;
+
+
+global_t *init_global(void);
+int parse_data(char *argv[], global_t *params);
 int my_putchar(char c);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
-int check_data(char p1, char p2, int grid_size);
-bool display_grid(char *grid, int nb_size);
+int check_data(global_t *params);
+int display_grid(char *grid, size_t nb_size);
 #endif /* MY */

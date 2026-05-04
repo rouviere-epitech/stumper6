@@ -12,12 +12,10 @@
 #include <stdio.h>
 #include <unistd.h>
 
-int parse_data(char *argv[])
+int parse_data(char *argv[], global_t *params)
 {
-    char p1 = P1_DEFAULT;
-    char p2 = P2_DEFAULT;
-    int grid_size = 3;
-
+    if (!params)
+        return ERROR;
     for (int i = 1; argv[i]; i++) {
         if (strcmp(argv[i], P1_FLAG) == SUCCESS && argv[i + 1]) {
             p1 = argv[i + 1][0];
@@ -36,7 +34,7 @@ int parse_data(char *argv[])
         }
         return ERROR;
     }
-    if (check_data(p1, p2, grid_size) != SUCCESS)
+    if (check_data(params) != SUCCESS)
         return ERROR;
     return SUCCESS;
 }
