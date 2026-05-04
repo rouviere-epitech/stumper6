@@ -13,21 +13,21 @@
 
 int parse_data(char *argv[])
 {
+    char p1 = P1_DEFAULT;
+    char p2 = P2_DEFAULT;
+    int grid_size = 3;
+
     for (int i = 1; argv[i]; i++) {
-        if (strcmp(argv[i], R_FLAG) == SUCCESS) {
-            params->r_mode = true;
+        if (strcmp(argv[i], P1_FLAG) == SUCCESS) {
+            p1 = argv[i + 1][0];
             continue;
         }
-        if (strcmp(argv[i], T_FLAG) == SUCCESS) {
-            params->t_mode = true;
+        if (strcmp(argv[i], P2_FLAG) == SUCCESS) {
+            p2 = argv[i + 1][0];
             continue;
         }
-        params->string = strdup(argv[i]);
-        if (argv[i + 1])
-            params->search = strdup(argv[i + 1]);
-        break;
+        if (strcmp(argv[i], GRID_SIZE_FLAG) == SUCCESS)
+            grid_zise = atoi(argv[i + 1]);
     }
-    if (check_data(params) != SUCCESS)
-        return ERROR;
     return SUCCESS;
 }

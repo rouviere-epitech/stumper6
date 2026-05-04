@@ -16,5 +16,7 @@
     #define P1_FLAG "-p1"
     #define P2_FLAG "-p2"
     #define GRID_SIZE_FLAG "-s"
+    #define P1_DEFAULT 'X'
+    #define P2_DEFAULT 'O'
 int parse_data(char *argv[]);
 #endif /* MY */
