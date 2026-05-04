@@ -5,7 +5,7 @@
 ## Create a makefile
 ##
 
-NAME = ticatactoe
+NAME = tictactoe
 
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
