@@ -9,8 +9,9 @@
 #include <stdio.h>
 #include <unistd.h>
 
-int display_player_get(int player)
+int display_player_get(int player, char **grid, int grid_size)
 {
+    display_grid(grid, grid_size);
     if (player % 2 == 1) {
         if (printf("Player %d> ", 1) <= WRITE_ERROR)
             return ERROR;
@@ -29,9 +30,8 @@ int loop_entry(char **grid, global_t *params)
     size_t entry_nb = 0;
 
     for (int player = 1; params->game_state == true; ++player) {
-        display_grid(grid, params->grid_size);
-        if (display_player_get(player) != SUCCESS)
-            return ERROR;
+
+       display_player_get(player, grid, params->grid_size);
         if (getline(&entry, &entry_nb, stdin) == -1)
             return ERROR;
         if (!entry && strlen(entry) != 4)
