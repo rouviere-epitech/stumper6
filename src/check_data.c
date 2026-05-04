@@ -10,7 +10,7 @@
 #include <unistd.h>
 
 int display_player_get(int player)
-{ 
+{
     if (player % 2 == 1) {
         if (printf("Player %d> ", 1) <= WRITE_ERROR)
             return ERROR;
@@ -35,9 +35,9 @@ int loop_entry(char **grid, global_t *params)
         if (getline(&entry, &entry_nb, stdin) == -1)
             return ERROR;
         if (!entry && strlen(entry) != 4)
-          return ERROR;
+            return ERROR;
         x = entry[0] - 48;
-        y = entry[2] - 48;    
+        y = entry[2] - 48;
         if (player % 2 == 1)
             grid[y][x] = params->p1;
         else
