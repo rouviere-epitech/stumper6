@@ -15,7 +15,7 @@ int main(int argc, char *argv[])
     params = init_global();
     if (!params)
         return ERROR;
-    if (parse_data(argv, params) != SUCCESS) {
+    if (parse_data(argv, params) != SUCCESS || check_data(params) != SUCCESS) {
         free(params);
         return ERROR;
     }

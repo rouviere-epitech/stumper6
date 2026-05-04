@@ -14,8 +14,6 @@
 
 int parse_data(char *argv[], global_t *params)
 {
-    if (!params)
-        return ERROR;
     for (int i = 1; argv[i]; i++) {
         if (strcmp(argv[i], P1_FLAG) == SUCCESS && argv[i + 1]) {
             params->p1 = argv[i + 1][0];
@@ -34,7 +32,5 @@ int parse_data(char *argv[], global_t *params)
         }
         return ERROR;
     }
-    if (check_data(params) != SUCCESS)
-        return ERROR;
     return SUCCESS;
 }
