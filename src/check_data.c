@@ -30,10 +30,8 @@ int loop_entry(char **grid, global_t *params)
     size_t entry_nb = 0;
 
     for (int player = 1; params->game_state == true; ++player) {
-
        display_player_get(player, grid, params->grid_size);
-        if (getline(&entry, &entry_nb, stdin) == -1)
-            return ERROR;
+        getline(&entry, &entry_nb, stdin);
         if (!entry && strlen(entry) != 4)
             return ERROR;
         x = entry[0] - 48;
