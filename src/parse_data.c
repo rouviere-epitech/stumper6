@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <unistd.h>
 
 int parse_data(char *argv[])
 {
@@ -20,17 +21,21 @@ int parse_data(char *argv[])
     for (int i = 1; argv[i]; i++) {
         if (strcmp(argv[i], P1_FLAG) == SUCCESS && argv[i + 1]) {
             p1 = argv[i + 1][0];
+            i++;
             continue;
         }
         if (strcmp(argv[i], P2_FLAG) == SUCCESS && argv[i +1]) {
             p2 = argv[i + 1][0];
+            i++;
             continue;
         }
         if (strcmp(argv[i], GRID_SIZE_FLAG) == SUCCESS && argv[i + 1]) {
             grid_size = atoi(argv[i + 1]);
+            i++;
             continue;
         }
         return ERROR;
     }
+    printf("%c %c %d", p1, p2, grid_size);
     return SUCCESS;
 }
