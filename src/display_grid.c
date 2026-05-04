@@ -1,4 +1,3 @@
-
 /*
 ** EPITECH PROJECT, 2026
 ** Stumper 6
@@ -17,7 +16,7 @@ static int display_body_loop(char *grid, size_t nb_size, size_t indice)
             return ERROR;
         ++indice;
     }
-    return SUCCESS
+    return SUCCESS;
 }
 
 static int display_body(char *grid, size_t nb_size)
@@ -29,7 +28,6 @@ static int display_body(char *grid, size_t nb_size)
             return ERROR;
         if (display_body_loop(grid, nb_size, indice) == ERROR)
             return ERROR;
-        }
         if (my_putstr("|\n") == WRITE_ERROR)
             return ERROR;
     }
